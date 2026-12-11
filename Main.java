@@ -12,7 +12,7 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.3v) ===");
+        System.out.println("=== Editor de Texto Simples (0.35v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
@@ -20,6 +20,7 @@ public class Main {
             System.out.println("2 - Mostrar o texto");
             System.out.println("3 - Mostrar linhas numeradas");
             System.out.println("4 - Editar uma linha");
+            System.out.println("5 - Remover uma linha");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -82,6 +83,32 @@ public class Main {
                         }
                     } catch (NumberFormatException e) {
                         // Evita que o programa trave se alguem digitar letras em vez de numero
+                        System.out.println("Digite apenas um numero valido.");
+                    }
+                }
+            } else if (opcao.equals("5")) {
+                // Nao da para remover nada se nao tiver nenhuma linha
+                if (linhas.isEmpty()) {
+                    System.out.println("Nao ha linhas para remover ainda.");
+                } else {
+                    System.out.print("Qual o numero da linha que voce quer remover (1 a " + linhas.size() + ")? ");
+                    String entradaNumero = leitor.nextLine();
+
+                    try {
+                        int numeroLinha = Integer.parseInt(entradaNumero);
+
+                        // Verifica se o numero esta dentro do que existe na lista
+                        if (numeroLinha < 1 || numeroLinha > linhas.size()) {
+                            System.out.println("Numero fora do intervalo. Digite entre 1 e " + linhas.size() + ".");
+                        } else {
+                            int indice = numeroLinha - 1;
+
+                            // Remove a linha; o ArrayList ja puxa as linhas de baixo para cima
+                            String linhaRemovida = linhas.remove(indice);
+                            System.out.println("Linha " + numeroLinha + " removida: \"" + linhaRemovida + "\"");
+                        }
+                    } catch (NumberFormatException e) {
+                        // Se digitar algo que nao e numero, avisa sem quebrar o loop
                         System.out.println("Digite apenas um numero valido.");
                     }
                 }
