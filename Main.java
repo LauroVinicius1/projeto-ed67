@@ -12,12 +12,13 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.1v) ===");
+        System.out.println("=== Editor de Texto Simples (0.2v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
             System.out.println("1 - Escrever uma linha no final");
             System.out.println("2 - Mostrar o texto");
+            System.out.println("3 - Mostrar linhas numeradas");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -40,6 +41,18 @@ public class Main {
                     // Mostra cada linha na ordem em que foi digitada
                     for (int i = 0; i < linhas.size(); i++) {
                         System.out.println(linhas.get(i));
+                    }
+                }
+            } else if (opcao.equals("3")) {
+                System.out.println("\n--- Linhas numeradas ---");
+
+                if (linhas.isEmpty()) {
+                    System.out.println("(nenhuma linha escrita ainda)");
+                } else {
+                    // Comeca a numeracao em 1 para ficar mais natural para quem esta lendo
+                    for (int i = 0; i < linhas.size(); i++) {
+                        int numeroLinha = i + 1;
+                        System.out.println(numeroLinha + ": " + linhas.get(i));
                     }
                 }
             } else if (opcao.equals("0")) {
