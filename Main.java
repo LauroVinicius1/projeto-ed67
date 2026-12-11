@@ -1,10 +1,9 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // Guarda as linhas de texto que vamos escrevendo enquanto o programa roda
-        ArrayList<String> linhas = new ArrayList<>();
+        // Usa a classe auxiliar para guardar e mexer nas linhas do texto
+        TextoBuffer buffer = new TextoBuffer();
 
         // Le o que a pessoa digita no terminal
         Scanner leitor = new Scanner(System.in);
@@ -12,7 +11,7 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.35v) ===");
+        System.out.println("=== Editor de Texto Simples (0.4v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
@@ -21,6 +20,7 @@ public class Main {
             System.out.println("3 - Mostrar linhas numeradas");
             System.out.println("4 - Editar uma linha");
             System.out.println("5 - Remover uma linha");
+            System.out.println("6 - Inserir uma linha em uma posicao");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -30,55 +30,51 @@ public class Main {
                 System.out.print("Digite a linha: ");
                 String novaLinha = leitor.nextLine();
 
-                // Coloca a linha nova no final da lista
-                linhas.add(novaLinha);
+                buffer.adicionarNoFinal(novaLinha);
                 System.out.println("Linha adicionada.");
             } else if (opcao.equals("2")) {
                 System.out.println("\n--- Texto atual ---");
 
                 // Se nao tiver nada escrito ainda, avisa de um jeito simples
-                if (linhas.isEmpty()) {
+                if (buffer.estaVazio()) {
                     System.out.println("(nenhuma linha escrita ainda)");
                 } else {
                     // Mostra cada linha na ordem em que foi digitada
-                    for (int i = 0; i < linhas.size(); i++) {
-                        System.out.println(linhas.get(i));
+                    for (int i = 1; i <= buffer.totalLinhas(); i++) {
+                        System.out.println(i + ": " + buffer.obterLinha(i).substring(0, 0) + buffer.obterLinha(i));
                     }
                 }
             } else if (opcao.equals("3")) {
                 System.out.println("\n--- Linhas numeradas ---");
 
-                if (linhas.isEmpty()) {
+                if (buffer.estaVazio()) {
                     System.out.println("(nenhuma linha escrita ainda)");
                 } else {
                     // Comeca a numeracao em 1 para ficar mais natural para quem esta lendo
-                    for (int i = 0; i < linhas.size(); i++) {
-                        int numeroLinha = i + 1;
-                        System.out.println(numeroLinha + ": " + linhas.get(i));
+                    for (int i = 1; i <= buffer.totalLinhas(); i++) {
+                        System.out.println(i + ": " + buffer.obterLinha(i));
                     }
                 }
             } else if (opcao.equals("4")) {
                 // Nao da para editar nada se a lista estiver vazia
-                if (linhas.isEmpty()) {
+                if (buffer.estaVazio()) {
                     System.out.println("Nao ha linhas para editar ainda.");
                 } else {
-                    System.out.print("Qual o numero da linha que voce quer editar (1 a " + linhas.size() + ")? ");
+                    System.out.print("Qual o numero da linha que voce quer editar (1 a " + buffer.totalLinhas() + ")? ");
                     String entradaNumero = leitor.nextLine();
 
                     try {
                         int numeroLinha = Integer.parseInt(entradaNumero);
 
-                        // Confere se o numero existe na lista (lembrando que na tela comeca em 1)
-                        if (numeroLinha < 1 || numeroLinha > linhas.size()) {
-                            System.out.println("Numero fora do intervalo. Digite entre 1 e " + linhas.size() + ".");
+                        // Confere se o numero existe na lista
+                        if (numeroLinha < 1 || numeroLinha > buffer.totalLinhas()) {
+                            System.out.println("Numero fora do intervalo. Digite entre 1 e " + buffer.totalLinhas() + ".");
                         } else {
-                            int indice = numeroLinha - 1;
-                            System.out.println("Texto atual da linha " + numeroLinha + ": " + linhas.get(indice));
+                            System.out.println("Texto atual da linha " + numeroLinha + ": " + buffer.obterLinha(numeroLinha));
                             System.out.print("Digite o novo texto: ");
                             String novoTexto = leitor.nextLine();
 
-                            // Substitui o conteudo antigo pelo texto novo
-                            linhas.set(indice, novoTexto);
+                            buffer.editarLinha(numeroLinha, novoTexto);
                             System.out.println("Linha " + numeroLinha + " atualizada.");
                         }
                     } catch (NumberFormatException e) {
@@ -88,29 +84,47 @@ public class Main {
                 }
             } else if (opcao.equals("5")) {
                 // Nao da para remover nada se nao tiver nenhuma linha
-                if (linhas.isEmpty()) {
+                if (buffer.estaVazio()) {
                     System.out.println("Nao ha linhas para remover ainda.");
                 } else {
-                    System.out.print("Qual o numero da linha que voce quer remover (1 a " + linhas.size() + ")? ");
+                    System.out.print("Qual o numero da linha que voce quer remover (1 a " + buffer.totalLinhas() + ")? ");
                     String entradaNumero = leitor.nextLine();
 
                     try {
                         int numeroLinha = Integer.parseInt(entradaNumero);
 
                         // Verifica se o numero esta dentro do que existe na lista
-                        if (numeroLinha < 1 || numeroLinha > linhas.size()) {
-                            System.out.println("Numero fora do intervalo. Digite entre 1 e " + linhas.size() + ".");
+                        if (numeroLinha < 1 || numeroLinha > buffer.totalLinhas()) {
+                            System.out.println("Numero fora do intervalo. Digite entre 1 e " + buffer.totalLinhas() + ".");
                         } else {
-                            int indice = numeroLinha - 1;
-
-                            // Remove a linha; o ArrayList ja puxa as linhas de baixo para cima
-                            String linhaRemovida = linhas.remove(indice);
+                            String linhaRemovida = buffer.removerLinha(numeroLinha);
                             System.out.println("Linha " + numeroLinha + " removida: \"" + linhaRemovida + "\"");
                         }
                     } catch (NumberFormatException e) {
                         // Se digitar algo que nao e numero, avisa sem quebrar o loop
                         System.out.println("Digite apenas um numero valido.");
                     }
+                }
+            } else if (opcao.equals("6")) {
+                int maxPosicao = buffer.totalLinhas() + 1;
+                System.out.print("Em qual numero de linha voce quer inserir (1 a " + maxPosicao + ")? ");
+                String entradaPosicao = leitor.nextLine();
+
+                try {
+                    int posicao = Integer.parseInt(entradaPosicao);
+
+                    // Permite inserir de 1 ate totalLinhas() + 1 (se passar disso ou for menor que 1, avisa)
+                    if (posicao < 1 || posicao > maxPosicao) {
+                        System.out.println("Posicao fora do intervalo. Digite entre 1 e " + maxPosicao + ".");
+                    } else {
+                        System.out.print("Digite a linha para inserir: ");
+                        String novaLinha = leitor.nextLine();
+
+                        buffer.inserirNaPosicao(posicao, novaLinha);
+                        System.out.println("Linha inserida na posicao " + posicao + ".");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Digite apenas um numero valido.");
                 }
             } else if (opcao.equals("0")) {
                 // Encerra o laco principal para sair do programa
