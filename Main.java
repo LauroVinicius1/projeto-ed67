@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -11,7 +12,7 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.4v) ===");
+        System.out.println("=== Editor de Texto Simples (0.5v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
@@ -21,6 +22,7 @@ public class Main {
             System.out.println("4 - Editar uma linha");
             System.out.println("5 - Remover uma linha");
             System.out.println("6 - Inserir uma linha em uma posicao");
+            System.out.println("7 - Buscar palavra ou frase");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -41,7 +43,7 @@ public class Main {
                 } else {
                     // Mostra cada linha na ordem em que foi digitada
                     for (int i = 1; i <= buffer.totalLinhas(); i++) {
-                        System.out.println(i + ": " + buffer.obterLinha(i).substring(0, 0) + buffer.obterLinha(i));
+                        System.out.println(buffer.obterLinha(i));
                     }
                 }
             } else if (opcao.equals("3")) {
@@ -125,6 +127,28 @@ public class Main {
                     }
                 } catch (NumberFormatException e) {
                     System.out.println("Digite apenas um numero valido.");
+                }
+            } else if (opcao.equals("7")) {
+                if (buffer.estaVazio()) {
+                    System.out.println("Nao ha linhas para buscar ainda.");
+                } else {
+                    System.out.print("Digite a palavra ou frase para buscar: ");
+                    String termo = leitor.nextLine();
+
+                    // Se deixar em branco, avisa para digitar algo
+                    if (termo.isEmpty()) {
+                        System.out.println("Digite algum texto para fazer a busca.");
+                    } else {
+                        ArrayList<String> resultados = buffer.buscarLinhas(termo);
+                        if (resultados.isEmpty()) {
+                            System.out.println("Nenhuma linha encontrada com \"" + termo + "\".");
+                        } else {
+                            System.out.println("\n--- Resultados da busca ---");
+                            for (int i = 0; i < resultados.size(); i++) {
+                                System.out.println(resultados.get(i));
+                            }
+                        }
+                    }
                 }
             } else if (opcao.equals("0")) {
                 // Encerra o laco principal para sair do programa

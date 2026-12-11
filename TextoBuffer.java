@@ -41,4 +41,21 @@ public class TextoBuffer {
         // Remove a linha escolhida e deixa as de baixo subirem automaticamente
         return linhas.remove(numeroLinha - 1);
     }
+
+    public ArrayList<String> buscarLinhas(String termo) {
+        // Guarda no formato "numero: texto" as linhas que tem o termo procurado
+        ArrayList<String> encontrados = new ArrayList<>();
+        String termoMinusculo = termo.toLowerCase();
+
+        for (int i = 0; i < linhas.size(); i++) {
+            String linhaAtual = linhas.get(i);
+            // Compara tudo em minusculo para nao errar por causa de letra maiuscula
+            if (linhaAtual.toLowerCase().contains(termoMinusculo)) {
+                int numeroLinha = i + 1;
+                encontrados.add(numeroLinha + ": " + linhaAtual);
+            }
+        }
+
+        return encontrados;
+    }
 }
