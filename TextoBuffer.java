@@ -1,11 +1,13 @@
 import java.util.ArrayList;
 
-// Classe simples so para cuidar da lista de linhas e das operacoes basicas de texto
+// Classe simples so para cuidar da lista de linhas, operacoes e historico de desfazer
 public class TextoBuffer {
     private ArrayList<String> linhas;
+    private ArrayList<RegistroAlteracao> historicoDesfazer;
 
     public TextoBuffer() {
         this.linhas = new ArrayList<>();
+        this.historicoDesfazer = new ArrayList<>();
     }
 
     public boolean estaVazio() {
@@ -16,16 +18,26 @@ public class TextoBuffer {
         return linhas.size();
     }
 
+    public boolean podeDesfazer() {
+        return !historicoDesfazer.isEmpty();
+    }
+
     public void adicionarNoFinal(String linha) {
         // Coloca a linha nova no fim do texto
         linhas.add(linha);
+        int linhaCriada = linhas.size();
+
+        // Anota que essa linha foi adicionada no final para poder remover no desfazer
+        historicoDesfazer.add(new RegistroAlteracao("ADICIONAR", linhaCriada, null));
     }
 
     public void inserirNaPosicao(int numeroLinha, String linha) {
         // Converte de numero de linha (comeca em 1) para indice da lista (comeca em 0)
-        // Permite inserir no final tambem usando totalLinhas() + 1
         int indice = numeroLinha - 1;
         linhas.add(indice, linha);
+
+        // Anota a posicao onde entrou para poder tirar depois se desfizer
+        historicoDesfazer.add(new RegistroAlteracao("INSERIR", numeroLinha, null));
     }
 
     public String obterLinha(int numeroLinha) {
@@ -33,13 +45,47 @@ public class TextoBuffer {
     }
 
     public void editarLinha(int numeroLinha, String novoTexto) {
-        // Troca o texto da linha escolhida pelo novo conteudo
-        linhas.set(numeroLinha - 1, novoTexto);
+        int indice = numeroLinha - 1;
+        String textoAntigo = linhas.get(indice);
+
+        // Salva o texto antigo antes de trocar pelo novo
+        historicoDesfazer.add(new RegistroAlteracao("EDITAR", numeroLinha, textoAntigo));
+        linhas.set(indice, novoTexto);
     }
 
     public String removerLinha(int numeroLinha) {
-        // Remove a linha escolhida e deixa as de baixo subirem automaticamente
-        return linhas.remove(numeroLinha - 1);
+        int indice = numeroLinha - 1;
+
+        // Guarda o texto que estava na linha antes de apagar
+        String linhaRemovida = linhas.remove(indice);
+        historicoDesfazer.add(new RegistroAlteracao("REMOVER", numeroLinha, linhaRemovida));
+        return linhaRemovida;
+    }
+
+    public String desfazerUltimaAlteracao() {
+        if (historicoDesfazer.isEmpty()) {
+            return null;
+        }
+
+        // Pega o ultimo registro salvo (o que esta no fim da lista de historico)
+        int ultimoIndice = historicoDesfazer.size() - 1;
+        RegistroAlteracao ultimo = historicoDesfazer.remove(ultimoIndice);
+
+        if (ultimo.tipo.equals("ADICIONAR") || ultimo.tipo.equals("INSERIR")) {
+            // Se adicionou ou inseriu, desfazer significa tirar a linha que entrou
+            linhas.remove(ultimo.numeroLinha - 1);
+            return "Desfez a adicao/insercao da linha " + ultimo.numeroLinha + ".";
+        } else if (ultimo.tipo.equals("EDITAR")) {
+            // Se editou, volta o texto antigo que tinha sido guardado
+            linhas.set(ultimo.numeroLinha - 1, ultimo.textoAnterior);
+            return "Desfez a edicao da linha " + ultimo.numeroLinha + ".";
+        } else if (ultimo.tipo.equals("REMOVER")) {
+            // Se removeu, coloca a linha apagada de volta no mesmo lugar
+            linhas.add(ultimo.numeroLinha - 1, ultimo.textoAnterior);
+            return "Desfez a remocao da linha " + ultimo.numeroLinha + ".";
+        }
+
+        return "Nada feito.";
     }
 
     public ArrayList<String> buscarLinhas(String termo) {
