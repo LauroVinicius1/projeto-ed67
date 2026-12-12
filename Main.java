@@ -1,3 +1,6 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -12,7 +15,7 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.8v) ===");
+        System.out.println("=== Editor de Texto Simples (0.9v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
@@ -25,6 +28,7 @@ public class Main {
             System.out.println("7 - Buscar palavra ou frase");
             System.out.println("8 - Desfazer ultima alteracao (undo)");
             System.out.println("9 - Refazer alteracao (redo)");
+            System.out.println("10 - Salvar texto em arquivo");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -165,6 +169,24 @@ public class Main {
                 } else {
                     String mensagem = buffer.refazerUltimaAlteracao();
                     System.out.println(mensagem);
+                }
+            } else if (opcao.equals("10")) {
+                System.out.print("Digite o nome ou caminho do arquivo para salvar (ex: texto.txt): ");
+                String nomeArquivo = leitor.nextLine().trim();
+
+                if (nomeArquivo.isEmpty()) {
+                    System.out.println("Nome de arquivo vazio, nada foi salvo.");
+                } else {
+                    // Usa BufferedWriter para gravar linha por linha sem complicar
+                    try (BufferedWriter escritor = new BufferedWriter(new FileWriter(nomeArquivo))) {
+                        for (int i = 1; i <= buffer.totalLinhas(); i++) {
+                            escritor.write(buffer.obterLinha(i));
+                            escritor.newLine();
+                        }
+                        System.out.println("Texto salvo em \"" + nomeArquivo + "\".");
+                    } catch (IOException e) {
+                        System.out.println("Nao deu para salvar o arquivo: " + e.getMessage());
+                    }
                 }
             } else if (opcao.equals("0")) {
                 // Encerra o laco principal para sair do programa
