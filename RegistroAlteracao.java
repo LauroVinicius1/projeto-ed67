@@ -1,3 +1,4 @@
+
 // Guarda os dados minimos de uma alteracao para conseguir desfazer e refazer depois
 public class RegistroAlteracao {
     // Tipos simples de acao: "ADICIONAR", "INSERIR", "EDITAR", "REMOVER"

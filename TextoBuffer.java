@@ -28,6 +28,16 @@ public class TextoBuffer {
         return !historicoRefazer.isEmpty();
     }
 
+    public void carregarLinhas(ArrayList<String> novasLinhas) {
+        // Substitui o conteudo atual pelas linhas lidas do arquivo e zera os historicos
+        linhas.clear();
+        for (int i = 0; i < novasLinhas.size(); i++) {
+            linhas.add(novasLinhas.get(i));
+        }
+        historicoDesfazer.clear();
+        historicoRefazer.clear();
+    }
+
     public void adicionarNoFinal(String linha) {
         // Coloca a linha nova no fim do texto
         linhas.add(linha);

@@ -1,4 +1,6 @@
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -29,6 +31,7 @@ public class Main {
             System.out.println("8 - Desfazer ultima alteracao (undo)");
             System.out.println("9 - Refazer alteracao (redo)");
             System.out.println("10 - Salvar texto em arquivo");
+            System.out.println("11 - Carregar texto ou CSV de arquivo");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -186,6 +189,43 @@ public class Main {
                         System.out.println("Texto salvo em \"" + nomeArquivo + "\".");
                     } catch (IOException e) {
                         System.out.println("Nao deu para salvar o arquivo: " + e.getMessage());
+                    }
+                }
+            } else if (opcao.equals("11")) {
+                System.out.print("Digite o caminho do arquivo para carregar (ex: dados/exemplo.csv): ");
+                String caminhoArquivo = leitor.nextLine().trim();
+
+                if (caminhoArquivo.isEmpty()) {
+                    System.out.println("Caminho vazio, nada foi carregado.");
+                } else {
+                    ArrayList<String> linhasLidas = new ArrayList<>();
+                    boolean ehCsv = caminhoArquivo.toLowerCase().endsWith(".csv");
+
+                    // Le o arquivo linha por linha de um jeito simples
+                    try (BufferedReader br = new BufferedReader(new FileReader(caminhoArquivo))) {
+                        String linhaAtual;
+                        while ((linhaAtual = br.readLine()) != null) {
+                            if (ehCsv) {
+                                // Troca separadores simples de CSV por " | " para ficar facil de ler e editar
+                                String separador = linhaAtual.contains(";") ? ";" : ",";
+                                String[] partes = linhaAtual.split(separador);
+                                String linhaFormatada = "";
+                                for (int i = 0; i < partes.length; i++) {
+                                    linhaFormatada += partes[i].trim();
+                                    if (i < partes.length - 1) {
+                                        linhaFormatada += " | ";
+                                    }
+                                }
+                                linhasLidas.add(linhaFormatada);
+                            } else {
+                                linhasLidas.add(linhaAtual);
+                            }
+                        }
+
+                        buffer.carregarLinhas(linhasLidas);
+                        System.out.println("Arquivo carregado! Total de linhas: " + buffer.totalLinhas());
+                    } catch (IOException e) {
+                        System.out.println("Nao deu para carregar o arquivo: " + e.getMessage());
                     }
                 }
             } else if (opcao.equals("0")) {
