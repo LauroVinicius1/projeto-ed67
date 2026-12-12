@@ -12,7 +12,7 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.5v) ===");
+        System.out.println("=== Editor de Texto Simples (0.6v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
