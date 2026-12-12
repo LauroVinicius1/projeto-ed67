@@ -1,7 +1,6 @@
-
-// Guarda os dados minimos de uma alteracao para conseguir desfazer e refazer depois
+// Guarda os dados de uma mudanca no texto para poder desfazer ou refazer depois
 public class RegistroAlteracao {
-    // Tipos simples de acao: "ADICIONAR", "INSERIR", "EDITAR", "REMOVER"
+    // Tipos usados: "ADICIONAR", "INSERIR", "EDITAR", "REMOVER"
     public String tipo;
     public int numeroLinha;
     public String textoAnterior;
