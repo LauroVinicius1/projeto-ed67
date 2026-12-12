@@ -12,7 +12,7 @@ public class Main {
         // Variavel de controle para saber se o programa continua rodando
         boolean rodando = true;
 
-        System.out.println("=== Editor de Texto Simples (0.6v) ===");
+        System.out.println("=== Editor de Texto Simples (0.8v) ===");
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
@@ -24,6 +24,7 @@ public class Main {
             System.out.println("6 - Inserir uma linha em uma posicao");
             System.out.println("7 - Buscar palavra ou frase");
             System.out.println("8 - Desfazer ultima alteracao (undo)");
+            System.out.println("9 - Refazer alteracao (redo)");
             System.out.println("0 - Sair");
             System.out.print("Opcao: ");
 
@@ -156,6 +157,13 @@ public class Main {
                     System.out.println("Nao tem nenhuma alteracao para desfazer.");
                 } else {
                     String mensagem = buffer.desfazerUltimaAlteracao();
+                    System.out.println(mensagem);
+                }
+            } else if (opcao.equals("9")) {
+                if (!buffer.podeRefazer()) {
+                    System.out.println("Nao tem nenhuma alteracao para refazer.");
+                } else {
+                    String mensagem = buffer.refazerUltimaAlteracao();
                     System.out.println(mensagem);
                 }
             } else if (opcao.equals("0")) {
