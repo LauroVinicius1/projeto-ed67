@@ -1,38 +1,16 @@
 package br.ufpa.ed.modelo;
 
-public class AcaoEdicao {
-    public enum Tipo {
-        ADICIONAR,
-        INSERIR,
-        EDITAR,
-        REMOVER
+import br.ufpa.ed.estruturas.ListaSimples;
+
+// Classe abstrata que representa qualquer mudanca feita no texto para desfazer/refazer
+public abstract class AcaoEdicao {
+    protected int numeroLinha;
+
+    public AcaoEdicao(int numeroLinha) {
+        this.numeroLinha = numeroLinha;
     }
 
-    private final Tipo tipo;
-    private final int indice;
-    private final String textoAnterior;
-    private final String textoNovo;
+    public abstract String desfazer(ListaSimples<String> linhas);
 
-    public AcaoEdicao(Tipo tipo, int indice, String textoAnterior, String textoNovo) {
-        this.tipo = tipo;
-        this.indice = indice;
-        this.textoAnterior = textoAnterior;
-        this.textoNovo = textoNovo;
-    }
-
-    public Tipo getTipo() {
-        return tipo;
-    }
-
-    public int getIndice() {
-        return indice;
-    }
-
-    public String getTextoAnterior() {
-        return textoAnterior;
-    }
-
-    public String getTextoNovo() {
-        return textoNovo;
-    }
+    public abstract String refazer(ListaSimples<String> linhas);
 }

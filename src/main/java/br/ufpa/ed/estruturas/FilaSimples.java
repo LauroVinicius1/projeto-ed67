@@ -1,47 +1,44 @@
 package br.ufpa.ed.estruturas;
 
+// Fila feita do zero ligando nos do inicio ao fim (primeiro a entrar e o primeiro a sair)
 public class FilaSimples<E> extends EstruturaLinear<E> {
-    private static class No<T> {
-        T dado;
-        No<T> proximo;
-
-        No(T dado) {
-            this.dado = dado;
-        }
-    }
-
     private No<E> inicio;
     private No<E> fim;
 
-    public void enfileirar(E elemento) {
-        No<E> novo = new No<>(elemento);
+    public FilaSimples() {
+        super();
+        this.inicio = null;
+        this.fim = null;
+    }
+
+    public void enfileirar(E item) {
+        No<E> novoNo = new No<>(item);
         if (estaVazia()) {
-            inicio = novo;
-            fim = novo;
+            inicio = novoNo;
+            fim = novoNo;
         } else {
-            fim.proximo = novo;
-            fim = novo;
+            // Liga o ultimo da fila ao novo no e atualiza o fim
+            fim.proximo = novoNo;
+            fim = novoNo;
         }
         tamanho++;
     }
 
     public E desenfileirar() {
-        if (estaVazia()) {
-            throw new EstruturaVaziaException("A fila esta vazia.");
-        }
-        E valor = inicio.dado;
+        verificarNaoVazia("fila");
+        E dadoInicio = inicio.dado;
         inicio = inicio.proximo;
+        tamanho--;
+
+        // Se a fila ficou vazia depois de tirar, zera o fim tambem
         if (inicio == null) {
             fim = null;
         }
-        tamanho--;
-        return valor;
+        return dadoInicio;
     }
 
-    public E frente() {
-        if (estaVazia()) {
-            throw new EstruturaVaziaException("A fila esta vazia.");
-        }
+    public E verPrimeiro() {
+        verificarNaoVazia("fila");
         return inicio.dado;
     }
 

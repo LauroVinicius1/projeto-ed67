@@ -1,99 +1,137 @@
 package br.ufpa.ed.estruturas;
 
-public class ListaSimples<E> extends EstruturaLinear<E> {
-    private static class No<T> {
-        T dado;
-        No<T> proximo;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-        No(T dado) {
-            this.dado = dado;
-        }
+// Lista simplesmente encadeada feita do zero usando No<E> e implementando Iterable<E>
+public class ListaSimples<E> extends EstruturaLinear<E> implements Iterable<E> {
+    private No<E> inicio;
+    private No<E> fim;
+
+    public ListaSimples() {
+        super();
+        this.inicio = null;
+        this.fim = null;
     }
 
-    private No<E> cabeca;
+    // Metodo auxiliar privado para caminhar ate o no de um indice especifico - O(n)
+    private No<E> obterNo(int indice) {
+        No<E> atual = inicio;
+        for (int i = 0; i < indice; i++) {
+            atual = atual.proximo;
+        }
+        return atual;
+    }
 
-    public void adicionar(E elemento) {
-        No<E> novo = new No<>(elemento);
-        if (cabeca == null) {
-            cabeca = novo;
+    // Adiciona no final em O(1) usando o ponteiro fim
+    public void adicionar(E item) {
+        No<E> novoNo = new No<>(item);
+        if (estaVazia()) {
+            inicio = novoNo;
+            fim = novoNo;
         } else {
-            No<E> atual = cabeca;
-            while (atual.proximo != null) {
-                atual = atual.proximo;
-            }
-            atual.proximo = novo;
+            fim.proximo = novoNo;
+            fim = novoNo;
         }
         tamanho++;
     }
 
-    public void inserirEm(int indice, E elemento) {
+    // Insere em qualquer posicao valida (0 ate tamanho)
+    public void inserirEm(int indice, E item) {
         if (indice < 0 || indice > tamanho) {
-            throw new IndexOutOfBoundsException("Indice fora do intervalo: " + indice);
+            throw new IndexOutOfBoundsException("Indice invalido: " + indice);
         }
-        No<E> novo = new No<>(elemento);
+
+        if (indice == tamanho) {
+            adicionar(item);
+            return;
+        }
+
+        No<E> novoNo = new No<>(item);
         if (indice == 0) {
-            novo.proximo = cabeca;
-            cabeca = novo;
+            novoNo.proximo = inicio;
+            inicio = novoNo;
         } else {
-            No<E> anterior = noEm(indice - 1);
-            novo.proximo = anterior.proximo;
-            anterior.proximo = novo;
+            No<E> anterior = obterNo(indice - 1);
+            novoNo.proximo = anterior.proximo;
+            anterior.proximo = novoNo;
         }
         tamanho++;
     }
 
-    public E obter(int indice) {
-        if (estaVazia()) {
-            throw new EstruturaVaziaException("A lista esta vazia.");
-        }
+    // Retorna o dado na posicao informada - O(n)
+    public E pegar(int indice) {
         if (indice < 0 || indice >= tamanho) {
-            throw new IndexOutOfBoundsException("Indice fora do intervalo: " + indice);
+            throw new IndexOutOfBoundsException("Indice invalido: " + indice);
         }
-        return noEm(indice).dado;
+        return obterNo(indice).dado;
     }
 
-    public void definir(int indice, E elemento) {
-        if (estaVazia()) {
-            throw new EstruturaVaziaException("A lista esta vazia.");
-        }
+    // Substitui o dado na posicao informada - O(n)
+    public void trocar(int indice, E novoItem) {
         if (indice < 0 || indice >= tamanho) {
-            throw new IndexOutOfBoundsException("Indice fora do intervalo: " + indice);
+            throw new IndexOutOfBoundsException("Indice invalido: " + indice);
         }
-        noEm(indice).dado = elemento;
+        obterNo(indice).dado = novoItem;
     }
 
+    // Remove o no na posicao informada e religa os ponteiros
     public E removerEm(int indice) {
-        if (estaVazia()) {
-            throw new EstruturaVaziaException("A lista esta vazia.");
-        }
+        verificarNaoVazia("lista");
         if (indice < 0 || indice >= tamanho) {
-            throw new IndexOutOfBoundsException("Indice fora do intervalo: " + indice);
+            throw new IndexOutOfBoundsException("Indice invalido: " + indice);
         }
+
         E removido;
         if (indice == 0) {
-            removido = cabeca.dado;
-            cabeca = cabeca.proximo;
+            removido = inicio.dado;
+            inicio = inicio.proximo;
+            if (inicio == null) {
+                fim = null;
+            }
         } else {
-            No<E> anterior = noEm(indice - 1);
+            No<E> anterior = obterNo(indice - 1);
             No<E> alvo = anterior.proximo;
             removido = alvo.dado;
             anterior.proximo = alvo.proximo;
+
+            if (alvo == fim) {
+                fim = anterior;
+            }
         }
+
         tamanho--;
         return removido;
     }
 
     @Override
     public void limpar() {
-        cabeca = null;
+        inicio = null;
+        fim = null;
         tamanho = 0;
     }
 
-    private No<E> noEm(int indice) {
-        No<E> atual = cabeca;
-        for (int i = 0; i < indice; i++) {
-            atual = atual.proximo;
-        }
-        return atual;
+    // Implementacao obrigatoria de Iterable<E> para percorrer a lista em O(n)
+    @Override
+    public Iterator<E> iterator() {
+        return new Iterator<E>() {
+            private No<E> atual = inicio;
+
+            @Override
+            public boolean hasNext() {
+                return atual != null;
+            }
+
+            @Override
+            public E next() {
+                if (!hasNext()) {
+                    throw new NoSuchElementException("Nao ha mais elementos na lista.");
+                }
+                E dado = atual.dado;
+                atual = atual.proximo;
+                return dado;
+            }
+        };
     }
 }
+

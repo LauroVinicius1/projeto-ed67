@@ -2,7 +2,7 @@
 
 Editor de texto via terminal desenvolvido em Java, evoluindo por versões incrementais até uma estrutura completa com tipos genéricos, hierarquia de classes, exceções próprias e estruturas de dados implementadas do zero.
 
-## Histórico de Versões
+## Versões
 
 - **v0.1** \- Adiciona uma linha de texto no final e mostra o que já foi escrito.  
 - **v0.2** \- Adiciona a opção de exibir todas as linhas do texto numeradas a partir de `1`, facilitando localizar cada linha para as próximas edições.  
@@ -18,31 +18,47 @@ Editor de texto via terminal desenvolvido em Java, evoluindo por versões increm
 - **v1.2 (Final)** \- Adiciona a estrutura de dados `FilaSimples`, que guarda uma fila de comandos/tarefas pendentes para processar em ordem (`FIFO`, quem entra primeiro sai primeiro), permitindo enfileirar ações/comandos ou processar a fila de tarefas em lote no menu.  
 - **v1.3 (Versão Final)** \- Reformulação completa com estruturas feitas do zero usando genéricos `<E>`, hierarquização de pacotes/classes e exceção própria (`EstruturaVaziaException`).
 
-## Como Compilar e Executar
+## Como Compilar, Testar e Executar
 
 ### Requisitos
 
-- Java JDK (versão 8 ou superior) instalado e configurado no `PATH`.
+- Java JDK (versão 17 ou superior) instalado e configurado no `PATH`.
+- Apache Maven (versão 3.8 ou superior) instalado e configurado no `PATH` (opcional, recomendado para build e testes).
 
-### Passos no Terminal (PowerShell / Windows)
+### Opção 1: Usando Maven (na raiz do repositório)
 
-```powershell
-javac -encoding UTF-8 -d out/main (Get-ChildItem -Path src/main/java -Filter *.java -Recurse | ForEach-Object FullName)
-java "-Dfile.encoding=UTF-8" -cp out/main br.ufpa.ed.app.Main
-```
+- **Compilar o projeto:**
+  `mvn clean compile`
+- **Executar a suíte de testes unitários (JUnit 5):**
+  `mvn test`
+- **Executar o sistema no console:**
+  `mvn exec:java`
 
-&nbsp;
+### Opção 2: Sem Maven (usando apenas javac / java)
 
-### Passos no Terminal (PowerShell / Windows)
-```powershell
-javac -encoding UTF-8 -cp "out/main;lib/junit-platform-console-standalone-6.2.0-M1.jar" -d out/test (Get-ChildItem -Path src/test/java -Filter *.java -Recurse | ForEach-Object FullName)
-java -jar lib/junit-platform-console-standalone-6.2.0-M1.jar execute -cp "out/main;out/test" --scan-classpath
-```
+- **Windows (PowerShell):**
+  `javac -encoding UTF-8 -d out/main (Get-ChildItem -Path src/main/java -Filter *.java -Recurse | ForEach-Object FullName)`
+  `java "-Dfile.encoding=UTF-8" -cp out/main br.ufpa.ed.app.Main`
+
+- **Linux / macOS (Bash):**
+  `javac -encoding UTF-8 -d out/main $(find src/main/java -name "*.java")`
+  `java -Dfile.encoding=UTF-8 -cp out/main br.ufpa.ed.app.Main`
+
+## Uso de IA
+
+Em conformidade com as diretrizes do projeto, declaramos que ferramentas de Inteligência Artificial Generativa (como Gemini e ChatGPT) foram utilizadas exclusivamente como apoio ao desenvolvimento nas seguintes frentes:
+
+- **Configuração de ambiente e build:** Apoio na estruturação do projeto no padrão Apache Maven (`pom.xml`) e configuração da execução de testes com JUnit 5.
+- **Refatoração e boas práticas:** Sugestão de adaptação da `ListaSimples` para lista encadeada com `Iterable<E>` (`iterator()`), otimizando buscas e gravações em arquivo de O(n²) para O(n).
+- **Testes unitários e revisão:** Geração de casos de teste automatizados em JUnit 5 (cobrindo casos de borda) e revisão da organização do repositório e documentação.
+
+Todo o código-fonte, a lógica das estruturas de dados e as decisões arquiteturais foram revisados, testados e compreendidos integralmente pelos membros da equipe.
 
 ## Componentes da Equipe
 
-- Darley Miranda \- `202606840002`  
-- Davi dos Santos \- `202606840022`  
-- Lauro Vinícius \- `202606840020`  
-- Luan Lima \- `202606840006`  
-- Marcos Lobato \- `202606840024`
+- Darley Miranda - `202606840002`
+- Davi dos Santos - `202606840022`
+- Lauro Vinícius - `202606840020`
+- Luan Lima - `202606840006`
+- Marcos Lobato - `202606840024`
+
