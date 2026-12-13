@@ -2,7 +2,7 @@
 
 Editor de texto via terminal desenvolvido em Java, evoluindo por versões incrementais até uma estrutura completa com tipos genéricos, hierarquia de classes, exceções próprias e estruturas de dados implementadas do zero.
 
-## Versões
+## Histórico de Versões
 
 - **v0.1** \- Adiciona uma linha de texto no final e mostra o que já foi escrito.  
 - **v0.2** \- Adiciona a opção de exibir todas as linhas do texto numeradas a partir de `1`, facilitando localizar cada linha para as próximas edições.  
@@ -27,12 +27,17 @@ Editor de texto via terminal desenvolvido em Java, evoluindo por versões increm
 ### Passos no Terminal (PowerShell / Windows)
 
 ```powershell
-cd 1.3v
-javac -encoding UTF-8 -d out (Get-ChildItem -Path src -Filter *.java -Recurse | ForEach-Object FullName)
-java -Dfile.encoding=UTF-8 -cp out br.ufpa.ed.app.Main
+javac -encoding UTF-8 -d out/main (Get-ChildItem -Path src/main/java -Filter *.java -Recurse | ForEach-Object FullName)
+java "-Dfile.encoding=UTF-8" -cp out/main br.ufpa.ed.app.Main
 ```
 
 &nbsp;
+
+### Passos no Terminal (PowerShell / Windows)
+```powershell
+javac -encoding UTF-8 -cp "out/main;lib/junit-platform-console-standalone-6.2.0-M1.jar" -d out/test (Get-ChildItem -Path src/test/java -Filter *.java -Recurse | ForEach-Object FullName)
+java -jar lib/junit-platform-console-standalone-6.2.0-M1.jar execute -cp "out/main;out/test" --scan-classpath
+```
 
 ## Componentes da Equipe
 

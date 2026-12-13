@@ -1,1 +1,1 @@
-java -cp out br.ufpa.ed.app.Main
+java -cp out/main br.ufpa.ed.app.Main
