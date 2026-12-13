@@ -8,12 +8,22 @@ import br.ufpa.ed.estruturas.ListaSimples;
 import br.ufpa.ed.servico.EditorTexto;
 
 public class Main {
+    private static final String ARQUIVO_INICIAL = "dados/exemplo.csv";
+
     public static void main(String[] args) {
         EditorTexto editor = new EditorTexto();
         Scanner leitor = new Scanner(System.in);
         boolean rodando = true;
 
         System.out.println("=== Editor de Texto Simples (1.3) ===");
+
+        // Carga inicial obrigatoria: a demonstracao ja comeca com dados do CSV
+        try {
+            int qtdInicial = editor.carregarDeArquivo(ARQUIVO_INICIAL);
+            System.out.println("Carga inicial concluida (" + ARQUIVO_INICIAL + "): " + qtdInicial + " linha(s) carregada(s).");
+        } catch (IOException e) {
+            System.out.println("Aviso: nao foi possivel carregar " + ARQUIVO_INICIAL + " (" + e.getMessage() + "). Iniciando editor vazio.");
+        }
 
         while (rodando) {
             System.out.println("\nEscolha uma opcao:");
@@ -78,6 +88,8 @@ public class Main {
                         }
                     } catch (NumberFormatException e) {
                         System.out.println("Digite apenas um numero valido.");
+                    } catch (IndexOutOfBoundsException e) {
+                        System.out.println("Indice invalido.");
                     }
                 }
             } else if (opcao.equals("5")) {
@@ -96,7 +108,7 @@ public class Main {
                         }
                     } catch (NumberFormatException e) {
                         System.out.println("Digite apenas um numero valido.");
-                    } catch (EstruturaVaziaException e) {
+                    } catch (EstruturaVaziaException | IndexOutOfBoundsException e) {
                         System.out.println(e.getMessage());
                     }
                 }
@@ -116,6 +128,8 @@ public class Main {
                     }
                 } catch (NumberFormatException e) {
                     System.out.println("Digite apenas um numero valido.");
+                } catch (IndexOutOfBoundsException e) {
+                    System.out.println("Posicao invalida.");
                 }
             } else if (opcao.equals("7")) {
                 if (editor.estaVazio()) {
@@ -131,8 +145,8 @@ public class Main {
                             System.out.println("Nada encontrado com \"" + termo + "\".");
                         } else {
                             System.out.println("\n--- Resultados ---");
-                            for (int i = 0; i < resultados.tamanho(); i++) {
-                                System.out.println(resultados.pegar(i));
+                            for (String item : resultados) {
+                                System.out.println(item);
                             }
                         }
                     }
@@ -192,3 +206,4 @@ public class Main {
         leitor.close();
     }
 }
+

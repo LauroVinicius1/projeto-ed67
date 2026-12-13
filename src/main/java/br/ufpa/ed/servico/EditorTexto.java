@@ -109,16 +109,17 @@ public class EditorTexto {
         return removida;
     }
 
+    // Usa o iterator() da ListaSimples para percorrer todas as linhas em O(n)
     public ListaSimples<String> buscar(String termo) {
         ListaSimples<String> achados = new ListaSimples<>();
         String termoMinusculo = termo.toLowerCase();
 
-        for (int i = 0; i < linhas.tamanho(); i++) {
-            String texto = linhas.pegar(i);
+        int num = 1;
+        for (String texto : linhas) {
             if (texto.toLowerCase().contains(termoMinusculo)) {
-                int num = i + 1;
                 achados.adicionar(num + ": " + texto);
             }
+            num++;
         }
 
         return achados;
@@ -146,10 +147,11 @@ public class EditorTexto {
         }
     }
 
+    // Usa o iterator() para gravar cada linha em O(1) por passo -> O(n) total
     public void salvarEmArquivo(String caminhoArquivo) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(caminhoArquivo))) {
-            for (int i = 1; i <= linhas.tamanho(); i++) {
-                bw.write(obterLinha(i));
+            for (String texto : linhas) {
+                bw.write(texto);
                 bw.newLine();
             }
         }
@@ -180,8 +182,9 @@ public class EditorTexto {
         }
 
         linhas.limpar();
-        for (int i = 0; i < lidas.tamanho(); i++) {
-            linhas.adicionar(lidas.pegar(i));
+        // Percorre a lista temporaria com iterator() em O(n)
+        for (String linhaLida : lidas) {
+            linhas.adicionar(linhaLida);
         }
         pilhaDesfazer.limpar();
         pilhaRefazer.limpar();
@@ -190,3 +193,4 @@ public class EditorTexto {
         return linhas.tamanho();
     }
 }
+
