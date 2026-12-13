@@ -1,22 +1,43 @@
-# projeto-ed67
-Editor de texto utilizando estruturas de dados em Java
+# Editor de Texto em Java
 
-v0.1 - Adicionar uma linha de texto no final e mostrar o que já foi escrito.
-v0.2 - Adiciona a opção de exibir todas as linhas do texto numeradas a partir de 1, facilitando localizar cada linha para as próximas edições.
-v0.3 - exibir todas as linhas do texto numeradas a partir de 1, facilitando localizar cada linha para as próximas edições.
-v0.4 - opção de escolher o número de uma linha já existente e trocar o texto dela por um novo, verificando de forma simples se há linhas escritas, se o usuário digitou um número válido e se ele está dentro do intervalo (1 até o total de linhas).
-v0.5 - opção de escolher o número de uma linha existente e removê-la do texto, fazendo as linhas seguintes subirem na numeração de forma simples e conferindo se há linhas e se o número informado é válido.
-v0.6 - Adiciona a opção de inserir uma nova linha em qualquer posição escolhida pelo usuário (1 até linhas.size() + 1, permitindo colocar no começo, no meio ou no final), empurrando as linhas seguintes para baixo.
-v0.7 - buscar uma palavra ou frase digitada pelo usuário dentro das linhas do texto e mostrar apenas as linhas que combinam, junto com o número de cada linha e o texto completo.
-v0.8 - 8: Desfazer (undo) para voltar passo a passo as últimas alterações feitas no texto (adicionar no final, editar linha, remover linha e inserir em posição), guardando o estado anterior de cada alteração simples.
-v0.9 - 9: Refazer alteracao (redo) para reaplicar uma alteração que foi desfeita com undo, guardando também o texto novo quando a linha é editada para conseguir voltar ele de novo. Se uma edição nova acontecer depois de usar o undo, a pilha/lista de redo é limpa para não misturar caminhos diferentes.
-v1.0 - 10: Salvar texto em arquivo para gravar todas as linhas atuais do editor em um arquivo no disco (por exemplo texto.txt ou o nome/caminho que o usuário informar), usando FileWriter / BufferedWriter de forma simples e tratando erros de escrita com try-catch
-v1.1 - Adiciona a opção 11 - Carregar texto ou CSV de arquivo para ler um arquivo do disco (como um .txt comum ou um CSV estilo dados/exemplo.csv
-), trazendo as linhas para o editor; se o arquivo terminar em .csv (ou tiver ponto e vírgula/vírgula como separador simples), formata cada coluna de um jeito legível para o editor de texto sem complicar com parsers pesados.
+Editor de texto via terminal desenvolvido em Java, evoluindo por versões incrementais até uma estrutura completa com tipos genéricos, hierarquia de classes, exceções próprias e estruturas de dados implementadas do zero.
 
-Componentes da Equipe:
-- Darley Miranda
-- Davi dos Santos
-- Lauro Vinícius 
-- Luan Lima 
-- Marcos Lobato
+## Versões
+
+- **v0.1** \- Adiciona uma linha de texto no final e mostra o que já foi escrito.  
+- **v0.2** \- Adiciona a opção de exibir todas as linhas do texto numeradas a partir de `1`, facilitando localizar cada linha para as próximas edições.  
+- **v0.3** \- Mantém e consolida a exibição das linhas numeradas a partir de `1` para facilitar a navegação no texto.  
+- **v0.4** \- Adiciona a opção de escolher o número de uma linha já existente e trocar o texto dela por um novo, verificando de forma simples se há linhas escritas, se o usuário digitou um número válido e se ele está dentro do intervalo (`1` até o total de linhas).  
+- **v0.5** \- Adiciona a opção de escolher o número de uma linha existente e removê-la do texto, fazendo as linhas seguintes subirem na numeração de forma simples e conferindo se há linhas e se o número informado é válido.  
+- **v0.6** \- Adiciona a opção de inserir uma nova linha em qualquer posição escolhida pelo usuário (`1` até `linhas.size() + 1`, permitindo colocar no começo, no meio ou no final), empurrando as linhas seguintes para baixo.  
+- **v0.7** \- Adiciona a busca por uma palavra ou frase digitada pelo usuário dentro das linhas do texto, mostrando apenas as linhas que combinam junto com o número de cada linha e o texto completo.  
+- **v0.8** \- Adiciona a opção `8 - Desfazer (undo)` para voltar passo a passo as últimas alterações feitas no texto (adicionar no final, editar linha, remover linha e inserir em posição), guardando o estado anterior de cada alteração simples.  
+- **v0.9** \- Adiciona a opção `9 - Refazer alteração (redo)` para reaplicar uma alteração que foi desfeita com `undo`, guardando também o texto novo quando a linha é editada para conseguir voltar ele de novo. Se uma edição nova acontecer depois de usar o `undo`, a pilha/lista de `redo` é limpa para não misturar caminhos diferentes.  
+- **v1.0** \- Adiciona a opção `10 - Salvar texto em arquivo` para gravar todas as linhas atuais do editor em um arquivo no disco (por exemplo `texto.txt` ou o nome/caminho que o usuário informar), usando `FileWriter` / `BufferedWriter` de forma simples e tratando erros de escrita com `try-catch`.  
+- **v1.1** \- Adiciona a opção `11 - Carregar texto ou CSV de arquivo` para ler um arquivo do disco (como um `.txt` comum ou um CSV estilo `dados/exemplo.csv`), trazendo as linhas para o editor; se o arquivo terminar em `.csv` (ou tiver ponto e vírgula/vírgula como separador simples), formata cada coluna de um jeito legível para o editor de texto sem complicar com parsers pesados.  
+- **v1.2 (Final)** \- Adiciona a estrutura de dados `FilaSimples`, que guarda uma fila de comandos/tarefas pendentes para processar em ordem (`FIFO`, quem entra primeiro sai primeiro), permitindo enfileirar ações/comandos ou processar a fila de tarefas em lote no menu.  
+- **v1.3 (Versão Final)** \- Reformulação completa com estruturas feitas do zero usando genéricos `<E>`, hierarquização de pacotes/classes e exceção própria (`EstruturaVaziaException`).
+
+## Como Compilar e Executar
+
+### Requisitos
+
+- Java JDK (versão 8 ou superior) instalado e configurado no `PATH`.
+
+### Passos no Terminal (PowerShell / Windows)
+
+```powershell
+cd 1.3v
+javac -encoding UTF-8 -d out (Get-ChildItem -Path src -Filter *.java -Recurse | ForEach-Object FullName)
+java -Dfile.encoding=UTF-8 -cp out br.ufpa.ed.app.Main
+```
+
+&nbsp;
+
+## Componentes da Equipe
+
+- Darley Miranda \- `202606840002`  
+- Davi dos Santos \- `202606840022`  
+- Lauro Vinícius \- `202606840020`  
+- Luan Lima \- `202606840006`  
+- Marcos Lobato \- `202606840024`
