@@ -1,1 +1,0 @@
-java -cp out br.ufpa.ed.app.Main
