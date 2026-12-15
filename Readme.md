@@ -17,7 +17,7 @@ Editor de texto via terminal desenvolvido em Java, evoluindo por versões increm
 - **v1.1** \- Adiciona a opção `11 - Carregar texto ou CSV de arquivo` para ler um arquivo do disco (como um `.txt` comum ou um CSV estilo `dados/exemplo.csv`), trazendo as linhas para o editor; se o arquivo terminar em `.csv` (ou tiver ponto e vírgula/vírgula como separador simples), formata cada coluna de um jeito legível para o editor de texto sem complicar com parsers pesados.  
 - **v1.2** \- Adiciona a estrutura de dados `FilaSimples`, que guarda uma fila de comandos/tarefas pendentes para processar em ordem (`FIFO`, quem entra primeiro sai primeiro), permitindo enfileirar ações/comandos ou processar a fila de tarefas em lote no menu.  
 - **v1.3** \- Reformulação completa com estruturas feitas do zero usando genéricos `<E>`, hierarquização de pacotes/classes e exceção própria (`EstruturaVaziaException`).
-- **v1.4 (Final)** \- Mudanças no Main.java para supporte de leitura csv, intrudução dos slides + relatorio, exemplo.csv para popular o app com dados na inicialização e adição de 18 testes com JUnit5 + Maven.
+- **v1.4 (Final)** \- Mudanças no Main.java para supporte de leitura csv, intrudução dos slides + relatorio, exemplo.csv para popular o app com dados na inicialização e adição de 24 testes com JUnit5 + Maven.
 
 ## Como Compilar, Testar e Executar
 
