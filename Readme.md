@@ -45,6 +45,24 @@ Editor de texto via terminal desenvolvido em Java, evoluindo por versões increm
   `javac -encoding UTF-8 -d out/main $(find src/main/java -name "*.java")`
   `java -Dfile.encoding=UTF-8 -cp out/main br.ufpa.ed.app.Main`
 
+## Roteiro Rápido de Uso
+
+1. **Inicialização automática:** Execute o sistema (`mvn exec:java` ou via `java`). O editor carregará automaticamente os dados iniciais de `dados/exemplo.csv`.
+2. **Visualizar o texto:** Digite `3` no menu principal para exibir todas as linhas numeradas a partir de `1`.
+3. **Inserir e editar linhas:**
+   - Digite `1` para adicionar uma nova linha ao final do documento.
+   - Digite `6` para inserir uma linha em uma posição específica (início, meio ou fim).
+   - Digite `4` para alterar o texto de uma linha existente ou `5` para removê-la.
+4. **Desfazer e Refazer (Pilhas LIFO):**
+   - Digite `8` para desfazer (`undo`) a última alteração realizada.
+   - Digite `9` para reaplicar (`redo`) uma alteração desfeita.
+5. **Processamento em lote (Fila FIFO):**
+   - Digite `12` duas ou três vezes seguidas para enfileirar novas linhas pendentes.
+   - Digite `14` para aplicar todas as linhas da fila de uma só vez na ordem em que entraram (`FIFO`).
+6. **Busca e Persistência:**
+   - Digite `7` e informe uma palavra-chave para filtrar as linhas correspondentes em tempo linear `O(n)`.
+   - Digite `10` para salvar o documento em disco (ex.: `saida.txt`) e `0` para encerrar.
+
 ## Uso de IA
 
 Em conformidade com as diretrizes do projeto, declaramos que ferramentas de Inteligência Artificial Generativa (como Gemini e ChatGPT) foram utilizadas exclusivamente como apoio ao desenvolvimento nas seguintes frentes:
